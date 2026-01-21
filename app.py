@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from rag import load_store, retrieve, answer
 import subprocess
 from fastapi.middleware.cors import CORSMiddleware
+app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
@@ -19,7 +20,6 @@ DATA_DIR = Path("data")
 DOCS_DIR = DATA_DIR / "docs"
 DOCS_DIR.mkdir(parents=True, exist_ok=True)
 
-app = FastAPI()
 
 class ChatRequest(BaseModel):
     question: str
