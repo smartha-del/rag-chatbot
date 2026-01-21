@@ -6,6 +6,14 @@ from pydantic import BaseModel
 
 from rag import load_store, retrieve, answer
 import subprocess
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # we’ll restrict later
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 DATA_DIR = Path("data")
 DOCS_DIR = DATA_DIR / "docs"
